@@ -1,0 +1,178 @@
+<div class="container">
+    <div id="creation-content">
+        <!-- 这里的内容将由JavaScript动态生成 -->
+    </div>
+</div>
+
+<!-- 项目信息和章节列表 -->
+<div class="container-fluid" id="project-info-container" style="display: none;">
+    <div class="row">
+        <!-- 左侧边栏：项目信息和章节列表 -->
+        <div class="col-md-3 bg-light sidebar">
+            <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 id="project-title">项目标题</h4>
+                    <button class="btn btn-sm btn-outline-secondary" id="back-to-projects-btn" title="返回项目列表">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                </div>
+                <p id="project-genre" class="text-muted mb-2">项目类型</p>
+                <div class="progress mb-2" style="height: 5px;">
+                    <div class="progress-bar" id="project-progress-bar" role="progressbar" style="width: 0%"></div>
+                </div>
+                <p id="project-stats" class="small text-muted mb-3">0章 | 0字</p>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <h6>章节列表</h6>
+                    <button class="btn btn-sm btn-outline-primary" id="new-chapter-btn">
+                        <i class="bi bi-plus-circle"></i> 新建章节
+                    </button>
+                </div>
+
+                <div id="chapters-list" class="list-group list-group-flush">
+                    <!-- 章节列表将通过JavaScript动态生成 -->
+                    <div class="text-center py-3">
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                        <p class="small mt-2">加载章节...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧内容：编辑器 -->
+        <div class="col-md-9 ms-sm-auto editor-container-outer">
+            <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <input type="text" class="form-control form-control-lg" id="chapter-title"
+                               placeholder="章节标题" value="未命名章节">
+                    </div>
+                    <div>
+                        <button class="btn btn-success me-2" id="save-chapter-btn">
+                            <i class="bi bi-save"></i> 保存
+                        </button>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" id="ai-assistant-btn">
+                                <i class="bi bi-magic"></i> AI助手
+                            </button>
+                            <button class="btn btn-outline-primary dropdown-toggle dropdown-toggle-split"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">切换下拉菜单</span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" id="generate-image-btn">生成配图</a></li>
+                                <li><a class="dropdown-item" href="#" id="generate-audio-btn">生成语音</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="export-chapter-btn">导出章节</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="bold" title="粗体">
+                            <i class="bi bi-type-bold"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="italic" title="斜体">
+                            <i class="bi bi-type-italic"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="underline" title="下划线">
+                            <i class="bi bi-type-underline"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-3" data-command="strikethrough" title="删除线">
+                            <i class="bi bi-type-strikethrough"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="justifyLeft" title="左对齐">
+                            <i class="bi bi-text-left"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="justifyCenter" title="居中">
+                            <i class="bi bi-text-center"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-3" data-command="justifyRight" title="右对齐">
+                            <i class="bi bi-text-right"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="insertUnorderedList" title="无序列表">
+                            <i class="bi bi-list-ul"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-3" data-command="insertOrderedList" title="有序列表">
+                            <i class="bi bi-list-ol"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary me-1" data-command="undo" title="撤销">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" data-command="redo" title="重做">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                    </div>
+                    <div class="editor-content" id="chapter-editor" contenteditable="true"></div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="text-muted small" id="word-count">0 字</span>
+                    <span class="text-muted small" id="last-saved">上次保存: 未保存</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 新建章节模态框 -->
+<div class="modal fade" id="new-chapter-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">新建章节</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="new-chapter-form">
+                    <div class="mb-3">
+                        <label for="new-chapter-title" class="form-label">章节标题</label>
+                        <input type="text" class="form-control" id="new-chapter-title" placeholder="输入章节标题" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="create-chapter-btn">创建章节</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI创意助手模态框 -->
+<div class="modal fade" id="ai-assistant-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">AI创意助手</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="ai-prompt" class="form-label">输入提示词</label>
+                    <textarea class="form-control" id="ai-prompt" rows="3"
+                              placeholder="描述您需要的创意建议，例如：'为主角设计一段精彩的对白'或'如何描述这场战斗的高潮部分'..."></textarea>
+                </div>
+                <button class="btn btn-primary w-100" id="generate-ai-suggestions-btn">
+                    <i class="bi bi-stars"></i> 生成创意建议
+                </button>
+
+                <div id="ai-suggestions-container" class="mt-4" style="display: none;">
+                    <h6>AI创意建议</h6>
+                    <div id="ai-suggestions-list">
+                        <!-- AI建议将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                <button type="button" class="btn btn-success" id="insert-suggestion-btn" disabled>插入选中的建议</button>
+            </div>
+        </div>
+    </div>
+</div>

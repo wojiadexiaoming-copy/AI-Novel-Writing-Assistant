@@ -1,0 +1,76 @@
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>我的小说项目</h2>
+        <button id="create-project-btn" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> 创建新项目
+        </button>
+    </div>
+
+    <div id="projects-list">
+        <!-- 项目列表将通过JavaScript加载 -->
+        <div class="text-center py-5">
+            <div class="spinner-border" role="status"></div>
+            <p class="mt-2">正在加载项目...</p>
+        </div>
+    </div>
+</div>
+
+<!-- 创建项目模态框 -->
+<div class="modal fade" id="create-project-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">创建新项目</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-project-form">
+                    <div class="mb-3">
+                        <label for="project-title" class="form-label">项目标题</label>
+                        <input type="text" class="form-control" id="project-title" placeholder="输入项目标题" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="project-genre" class="form-label">类型</label>
+                        <select class="form-select" id="project-genre">
+                            <option value="科幻">科幻</option>
+                            <option value="奇幻">奇幻</option>
+                            <option value="悬疑">悬疑</option>
+                            <option value="恐怖">恐怖</option>
+                            <option value="爱情">爱情</option>
+                            <option value="历史">历史</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="project-description" class="form-label">项目描述</label>
+                        <textarea class="form-control" id="project-description" rows="3" placeholder="简单描述这个项目..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="submit-project-btn">创建项目</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 删除项目确认模态框 -->
+<div class="modal fade" id="delete-project-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">确认删除</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除项目 "<span id="delete-project-name"></span>" 吗？</p>
+                <p class="text-danger">此操作无法撤销，项目的所有章节和内容都将被永久删除。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-btn">确认删除</button>
+            </div>
+        </div>
+    </div>
+</div>

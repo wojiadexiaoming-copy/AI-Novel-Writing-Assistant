@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+venv/
+env/
+.env
+.venv
+
+# 日志文件
+log/
+
+# 用户生成内容（运行时产生）
+outputs/audio/*
+outputs/images/*
+outputs/json/*
+uploads/*
+
+# 保留目录结构
+!outputs/audio/.gitkeep
+!outputs/images/.gitkeep
+!outputs/json/.gitkeep
+!uploads/.gitkeep
+
+# 备份文件
+*.bak
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 项目截图（可选，如需上传请删除此行）
+项目截图/
+
+# uniCloud（如不需要开源此部分请保留）
+# uniCloud-alipay/

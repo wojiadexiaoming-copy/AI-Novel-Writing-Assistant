@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说创作助手</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">小说创作助手</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="home">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="novel-directory">项目目录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="novel-creation">小说创作</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            AI工具
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" data-page="sd-config">SD图像生成</a></li>
+                            <li><a class="dropdown-item" href="#" data-page="f5tts-config">F5TTS语音合成</a></li>
+                            <li><a class="dropdown-item" href="#" data-page="bailian-config">百炼大模型</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <!-- 授权导航链接和令牌状态已移除 -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="page-content">
+            <!-- 页面内容将动态加载到这里 -->
+            <div id="home-page">
+                <div class="jumbotron">
+                    <h1 class="display-4">欢迎使用小说创作助手</h1>
+                    <p class="lead">这是一个集成AI技术的小说创作平台，帮助您高效创作精彩故事。</p>
+                    <hr class="my-4">
+                    <p>开始您的创作之旅！</p>
+                    <a class="btn btn-primary btn-lg" href="#" data-page="novel-directory" role="button">开始创作</a>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">项目管理</h5>
+                                <p class="card-text">创建并管理您的小说项目，组织章节和素材。</p>
+                                <a href="#" class="btn btn-outline-primary" data-page="novel-directory">进入项目</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">AI创作助手</h5>
+                                <p class="card-text">使用AI助手提供情节建议、角色发展和描述优化。</p>
+                                <a href="#" class="btn btn-outline-primary" data-page="novel-creation">开始创作</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">多媒体生成</h5>
+                                <p class="card-text">生成小说配图和语音朗读，丰富作品表现形式。</p>
+                                <a href="#" class="btn btn-outline-primary" data-page="sd-config">生成图像</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container text-center">
+            <p>© 2025 小说创作助手 | 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- 辅助模态框 -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="messageModalTitle">提示</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="messageModalBody">
+                    <!-- 消息内容 -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="js/common.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/pages/home.js"></script>
+    <script src="js/pages/novel-directory.js"></script>
+    <script src="js/pages/novel-creation.js"></script>
+    <script src="js/pages/sd-config.js"></script>
+    <script src="js/pages/f5tts-config.js"></script>
+    <script src="js/pages/bailian-config.js"></script>
+    <!-- authorization.js 脚本已移除 -->
+    <script src="js/routes.js"></script>
+</body>
+</html>
